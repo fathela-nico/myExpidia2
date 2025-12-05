@@ -11,6 +11,11 @@ if (isset($_POST['savecountry'])) {
         echo json_encode(["status" => "blank"]);
         exit;
     }
+    if (isset($_POST['getcountries'])) {
+    $countries = $country->getcountries();
+    echo json_encode($countries);
+    exit;
+}
 
     $response = $country->savecountry($countryid, $countryname);
     echo json_encode($response);

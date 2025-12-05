@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Xpedia-cities</title>
+    <title>Xpedia.com-cities</title>
     <link rel="stylesheet" href="css/bootstrap.min.css">
     <link rel="stylesheet" href="css/all.css">
 </head>
@@ -14,6 +14,7 @@
                 <h5>Filter option</h5>
             </div>
             <div class="card-body">
+                <div id="filtercitynotifications"></div>
                 <div class="row">
                     <div class="col form-group">
                         <label for="filtercountry">Country</label>
@@ -30,16 +31,65 @@
                         <div class="input-group">
                             <div class="input-group-append">
                                 <button class="btn btn-success btn-sm" id="searchcities">
-                                    <i class="fas fa-search"></i>
+                                    <i class="fas fa-search"> Search</i>
                                 </button>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <table class="table table-sm table-striped">
+                    <thead>
+                        <th>#</th>
+                        <th>Code</th>
+                        <th>City Name</th>
+                        <th>Airport</th>
+                        <th>Airlines</th>
+                        <th>&nbsp;</th>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                <button id="addnewcity" class="btn btn-sm btn-success"> <i class="fas fa-plus"></i>Add New City</button>
             </div>
               
         </div>
 
     </div>
+
+    <!-- This is modal for city details -->
+    <div class="modal" tabindex="-1" id="citydetailsmodal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">City details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="citydetailsnotifications"></div>
+                <input type="hidden" name="cityid" id="cityid" value="0">
+                <div class="form-group">
+                    <label for="citydetailscountry">Country</label>
+                    <select name="citydetailscountry" id="citydetailscountry" class="form control form-contrl-sm"></select>
+                    
+                </div>
+                <div class="form-group">
+                    <label for="citydetailscityname">City Name</label>
+                    <input type="text" name="" id="citydetailscityname" class="from-control form-control">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success btn-sm" id="savebtn"><i class="fas fa-save"></i> Save changes</button>
+                <button type="button" class="btn btn-outline-danger btn-sm" data-dismiss="modal"><i class="fas fa-times"></i> Close</button>
+                
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/jquery-3.7.1.js"></script>
+    <script  src="js/bootstrap.min.js"></script>
+    <script src="js/city.js"></script>
 </body>
 </html>
